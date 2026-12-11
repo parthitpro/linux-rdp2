@@ -71,7 +71,7 @@ xfconf-query -c xfce4-panel -p /plugins/plugin-5 -s "actions" --create -t string
 
 # --- Panel 2: Full-Height Left Dock ---
 xfconf-query -c xfce4-panel -p /panels/panel-2/mode -s 1 --create -t uint
-xfconf-query -c xfce4-panel -p /panels/panel-2/position -s "p=1;x=0;y=0" --create -t string
+xfconf-query -c xfce4-panel -p /panels/panel-2/position -s "p=4;x=0;y=28" --create -t string
 xfconf-query -c xfce4-panel -p /panels/panel-2/position-locked -s true --create -t bool
 xfconf-query -c xfce4-panel -p /panels/panel-2/size -s 56 --create -t uint
 xfconf-query -c xfce4-panel -p /panels/panel-2/length -s 100 --create -t uint

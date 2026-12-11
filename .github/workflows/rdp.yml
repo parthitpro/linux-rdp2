@@ -53,6 +53,14 @@ jobs:
             ubuntu-wallpapers \
             ubuntu-wallpapers-noble \
             fonts-ubuntu \
+            fonts-firacode \
+            fonts-dejavu-core \
+            lshw \
+            hdparm \
+            sysstat \
+            bzip2 \
+            cron \
+            at \
             vim \
             ed \
             gawk \
@@ -130,10 +138,10 @@ jobs:
               </property>
             </property>
             <property name="panel-2" type="empty">
-              <property name="position" type="string" value="p=8;x=0;y=28"/>
+              <property name="position" type="string" value="p=4;x=0;y=28"/>
               <property name="length" type="uint" value="100"/>
               <property name="position-locked" type="bool" value="true"/>
-              <property name="size" type="uint" value="54"/>
+              <property name="size" type="uint" value="56"/>
               <property name="mode" type="uint" value="1"/>
               <property name="plugin-ids" type="array">
                 <value type="int" value="5"/>

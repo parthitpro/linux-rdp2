@@ -80,7 +80,7 @@ if command -v xfconf-query >/dev/null 2>&1; then
 
   # --- Panel 2: Full-Height Left Dock ---
   xfconf-query -c xfce4-panel -p /panels/panel-2/mode -s 1 --create -t uint 2>/dev/null || true
-  xfconf-query -c xfce4-panel -p /panels/panel-2/position -s "p=1;x=0;y=0" --create -t string 2>/dev/null || true
+  xfconf-query -c xfce4-panel -p /panels/panel-2/position -s "p=4;x=0;y=28" --create -t string 2>/dev/null || true
   xfconf-query -c xfce4-panel -p /panels/panel-2/position-locked -s true --create -t bool 2>/dev/null || true
   xfconf-query -c xfce4-panel -p /panels/panel-2/size -s 56 --create -t uint 2>/dev/null || true
   xfconf-query -c xfce4-panel -p /panels/panel-2/length -s 100 --create -t uint 2>/dev/null || true

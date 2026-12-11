@@ -64,10 +64,10 @@ xfconf-query -c xfce4-panel -p /plugins/plugin-4 -s "actions" --create -t string
 
 # --- Panel 2: Floating Left Dock ---
 xfconf-query -c xfce4-panel -p /panels/panel-2/mode -s 1 --create -t uint
-xfconf-query -c xfce4-panel -p /panels/panel-2/position -s "p=7;x=10;y=0" --create -t string
+xfconf-query -c xfce4-panel -p /panels/panel-2/position -s "p=4;x=0;y=28" --create -t string
 xfconf-query -c xfce4-panel -p /panels/panel-2/position-locked -s true --create -t bool
 xfconf-query -c xfce4-panel -p /panels/panel-2/size -s 54 --create -t uint
-xfconf-query -c xfce4-panel -p /panels/panel-2/length -s 1 --create -t uint
+xfconf-query -c xfce4-panel -p /panels/panel-2/length -s 100 --create -t uint
 xfconf-query -c xfce4-panel -p /panels/panel-2/plugin-ids -a -t int -s 5 -t int -s 6 -t int -s 7 -t int -s 8 -t int -s 9 --create
 
 # Pinned Dock Launchers: Chrome, Files, Text Editor, Terminal, App Menu
