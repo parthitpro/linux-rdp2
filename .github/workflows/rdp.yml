@@ -12,7 +12,10 @@ permissions:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    # GitHub-hosted runners are hard-capped at 6h. Stop a little early so the
+    # Auto-Commit step always gets a chance to run before the runner is killed.
+    timeout-minutes: 360
     steps:
       - name: Disable Upgrade Prompts, Set IST & Maximize APT Speed
         run: |
@@ -41,6 +44,8 @@ jobs:
             xvfb \
             x11-xserver-utils \
             gedit \
+            thunar \
+            feh \
             gnome-system-monitor \
             gnome-calculator \
             yaru-theme-gtk \
@@ -225,6 +230,49 @@ jobs:
           sudo bash -c 'echo "exec /etc/X11/Xsession /usr/bin/xfce4-session" > /etc/chrome-remote-desktop-session'
           echo 'export CHROME_REMOTE_DESKTOP_DEFAULT_DESKTOP_SIZES=1920x1080' | sudo tee -a /etc/environment
 
+      - name: Auto-Run Desktop Setup (run me/3.sh) When Session Starts
+        run: |
+          # The repo was cloned onto the Desktop, so 3.sh is already on the machine.
+          SETUP_SCRIPT="/home/runner/Desktop/workspace/run me/3.sh"
+          chmod +x "$SETUP_SCRIPT" || true
+
+          # Small wrapper: runs the setup inside the real XFCE session (correct
+          # DISPLAY / monitor names), logs everything, and never blocks login.
+          mkdir -p /home/runner/.local/bin /home/runner/.config/autostart
+          cat << 'WRAPEOF' > /home/runner/.local/bin/auto-desktop-setup.sh
+          #!/bin/bash
+          LOG="/home/runner/desktop-setup.log"
+          SETUP_SCRIPT="/home/runner/Desktop/workspace/run me/3.sh"
+
+          # Let xfce4-session finish bringing up the panel/desktop first.
+          sleep 6
+
+          echo "=== auto desktop setup started: $(date -u '+%Y-%m-%d %H:%M:%S UTC') ===" >> "$LOG"
+          echo "DISPLAY=$DISPLAY" >> "$LOG"
+
+          if [ -x "$SETUP_SCRIPT" ]; then
+            bash "$SETUP_SCRIPT" >> "$LOG" 2>&1
+            echo "=== auto desktop setup finished, exit code: $? ===" >> "$LOG"
+          else
+            echo "=== setup script not found: $SETUP_SCRIPT ===" >> "$LOG"
+          fi
+          WRAPEOF
+          chmod +x /home/runner/.local/bin/auto-desktop-setup.sh
+
+          # XDG autostart entry: XFCE runs this once each time the desktop session logs in.
+          cat << 'DESKTOPEOF' > /home/runner/.config/autostart/auto-desktop-setup.desktop
+          [Desktop Entry]
+          Type=Application
+          Name=Auto Ubuntu Desktop Setup
+          Comment=Apply Ubuntu XFCE look automatically on login
+          Exec=/bin/bash /home/runner/.local/bin/auto-desktop-setup.sh
+          Terminal=false
+          NoDisplay=true
+          X-GNOME-Autostart-enabled=true
+          DESKTOPEOF
+
+          chown -R runner:runner /home/runner/.local /home/runner/.config/autostart
+
       - name: Start Chrome Remote Desktop Host
         run: |
           # Force clean, fixed device name 'Ubuntu-24-Dev' on dashboard
@@ -235,7 +283,8 @@ jobs:
       - name: Keep-Alive Loop
         run: |
           echo "Ubuntu Desktop RDP is active! PIN is: 123456"
-          sleep 21600
+          echo "The desktop auto-runs 'run me/3.sh' on login; log: /home/runner/desktop-setup.log"
+          sleep 21000
 
       - name: Auto-Commit and Push Work on Exit
         if: always()
