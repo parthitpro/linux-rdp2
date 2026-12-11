@@ -221,9 +221,24 @@ jobs:
 
       - name: Download & Install Chrome Remote Desktop
         run: |
+          # CRD 159 requires libxtst6 >= 1.2.5, but Ubuntu 24.04 ships 2:1.2.3.
+          # Pre-install the runtime deps (apt's fix-broken resolver drops them) and
+          # install the newer ABI-compatible libxtst6 from the Ubuntu pool.
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y \
+            pkexec python3-psutil python3-xdg xbase-clients xserver-xorg-video-dummy
+
+          wget -q https://archive.ubuntu.com/ubuntu/pool/main/libx/libxtst/libxtst6_1.2.5-1build1_amd64.deb
+          sudo dpkg -i libxtst6_1.2.5-1build1_amd64.deb || sudo apt-get install -f -y
+          rm -f libxtst6_1.2.5-1build1_amd64.deb
+
           wget -q https://dl.google.com/linux/direct/chrome-remote-desktop_current_amd64.deb
           sudo dpkg --install chrome-remote-desktop_current_amd64.deb || sudo apt-get install -f -y
           rm -f chrome-remote-desktop_current_amd64.deb
+
+          # Fail here with a clear message instead of later "start-host: No such file".
+          test -x /opt/google/chrome-remote-desktop/start-host || {
+            echo "Chrome Remote Desktop install failed: start-host is missing"; exit 1;
+          }
 
       - name: Configure Stable Desktop Session
         run: |
