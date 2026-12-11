@@ -107,7 +107,7 @@ if command -v xfconf-query >/dev/null 2>&1; then
   xfconf-query -c xfce4-panel -p /panels/panel-2/position -s "p=5;x=0;y=0" --create -t string 2>/dev/null || true
   xfconf-query -c xfce4-panel -p /panels/panel-2/position-locked -s true --create -t bool 2>/dev/null || true
   xfconf-query -c xfce4-panel -p /panels/panel-2/size -s 56 --create -t uint 2>/dev/null || true
-  xfconf-query -c xfce4-panel -p /panels/panel-2/length -s 100 --create -t uint 2>/dev/null || true
+  xfconf-query -c xfce4-panel -p /panels/panel-2/length -s 100 --create -t uint 2>/dev/null || true
   xfconf-query -c xfce4-panel -p /panels/panel-2/length-adjust -s false --create -t bool 2>/dev/null || true
   xfconf-query -c xfce4-panel -p /panels/panel-2/plugin-ids -a \
     -t int -s 6 -t int -s 7 -t int -s 8 -t int -s 9 -t int -s 10 -t int -s 11 -t int -s 12 --create 2>/dev/null || true
@@ -158,29 +158,22 @@ fi
 echo "--> Applying modern GTK CSS styling..."
 mkdir -p "${HOME}/.config/gtk-3.0"
 cat << 'GTKEOF' > "${HOME}/.config/gtk-3.0/gtk.css"
-/* Top Bar */
-#XfcePanelWindow-1 {
-    background-color: #0c0c0c;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-#XfcePanelWindow-1 button {
-    color: #dfdfdf;
-    font-weight: bold;
+/* Top bar + full-height left dock.
+   Both XFCE panels share the widget name "XfcePanelWindow" (there is no
+   -1/-2 suffix), so style them through the classes XFCE actually sets. */
+#XfcePanelWindow,
+.xfce4-panel {
+    background-color: #101010;
+    border-style: none;
 }
 
-/* Full-Height Left Dock */
-#XfcePanelWindow-2 {
-    background-color: #111111;
-    border-right: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 0px;
-    padding: 4px 0px;
-}
-#XfcePanelWindow-2 button {
+#XfcePanelWindow button {
+    color: #dfdfdf;
+    font-weight: bold;
     border-radius: 8px;
-    margin: 4px 6px;
-    padding: 6px;
+    padding: 4px;
 }
-#XfcePanelWindow-2 button:hover {
+#XfcePanelWindow button:hover {
     background-color: rgba(255, 255, 255, 0.12);
 }
 

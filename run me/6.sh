@@ -76,7 +76,7 @@ xfconf-query -c xfce4-panel -p /panels/panel-2/mode -s 1 --create -t uint
 xfconf-query -c xfce4-panel -p /panels/panel-2/position -s "p=5;x=0;y=0" --create -t string
 xfconf-query -c xfce4-panel -p /panels/panel-2/position-locked -s true --create -t bool
 xfconf-query -c xfce4-panel -p /panels/panel-2/size -s 56 --create -t uint
-xfconf-query -c xfce4-panel -p /panels/panel-2/length -s 100 --create -t uint
+xfconf-query -c xfce4-panel -p /panels/panel-2/length -s 100 --create -t uint
 xfconf-query -c xfce4-panel -p /panels/panel-2/length-adjust -s false --create -t bool
 xfconf-query -c xfce4-panel -p /panels/panel-2/plugin-ids -a \
   -t int -s 6 -t int -s 7 -t int -s 8 -t int -s 9 -t int -s 10 -t int -s 11 -t int -s 12 --create
