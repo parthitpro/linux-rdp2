@@ -13,6 +13,7 @@ sudo DEBIAN_FRONTEND=noninteractive apt-get install --no-install-recommends -y \
   fonts-ubuntu \
   feh \
   gedit \
+  papirus-icon-theme \
   thunar
 
 # 2. Set official Yaru theme, icons, and Ubuntu fonts
@@ -39,6 +40,7 @@ xfconf-query -c xfce4-panel -p /dark-mode -s true --create -t bool
 # ---------------------------------------------------------
 xfconf-query -c xfce4-panel -p /panels/panel-1/position -s "p=6;x=0;y=0" --create -t string
 xfconf-query -c xfce4-panel -p /panels/panel-1/length -s 100 --create -t uint
+xfconf-query -c xfce4-panel -p /panels/panel-1/length-adjust -s false --create -t bool
 xfconf-query -c xfce4-panel -p /panels/panel-1/position-locked -s true --create -t bool
 xfconf-query -c xfce4-panel -p /panels/panel-1/size -s 28 --create -t uint
 xfconf-query -c xfce4-panel -p /panels/panel-1/plugin-ids -a \
@@ -73,10 +75,11 @@ xfconf-query -c xfce4-panel -p /plugins/plugin-5 -s "actions" --create -t string
 # FULL-HEIGHT LEFT DOCK (Panel 2): Edge-to-edge with bottom 9-dot launcher
 # ---------------------------------------------------------
 xfconf-query -c xfce4-panel -p /panels/panel-2/mode -s 1 --create -t uint
-xfconf-query -c xfce4-panel -p /panels/panel-2/position -s "p=4;x=0;y=28" --create -t string
+xfconf-query -c xfce4-panel -p /panels/panel-2/position -s "p=5;x=0;y=0" --create -t string
 xfconf-query -c xfce4-panel -p /panels/panel-2/position-locked -s true --create -t bool
 xfconf-query -c xfce4-panel -p /panels/panel-2/size -s 56 --create -t uint
-xfconf-query -c xfce4-panel -p /panels/panel-2/length -s 100 --create -t uint
+xfconf-query -c xfce4-panel -p /panels/panel-2/length -s 100 --create -t uint
+xfconf-query -c xfce4-panel -p /panels/panel-2/length-adjust -s false --create -t bool
 xfconf-query -c xfce4-panel -p /panels/panel-2/plugin-ids -a \
   -t int -s 6 -t int -s 7 -t int -s 8 -t int -s 9 -t int -s 10 -t int -s 11 -t int -s 12 --create
 

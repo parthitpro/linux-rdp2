@@ -55,6 +55,12 @@ jobs:
             fonts-ubuntu \
             fonts-firacode \
             fonts-dejavu-core \
+            papirus-icon-theme \
+            git \
+            curl \
+            wget \
+            hwinfo \
+            build-essential \
             lshw \
             hdparm \
             sysstat \
@@ -128,6 +134,7 @@ jobs:
             <property name="panel-1" type="empty">
               <property name="position" type="string" value="p=6;x=0;y=0"/>
               <property name="length" type="uint" value="100"/>
+              <property name="length-adjust" type="bool" value="false"/>
               <property name="position-locked" type="bool" value="true"/>
               <property name="size" type="uint" value="28"/>
               <property name="plugin-ids" type="array">
@@ -138,8 +145,10 @@ jobs:
               </property>
             </property>
             <property name="panel-2" type="empty">
-              <property name="position" type="string" value="p=4;x=0;y=28"/>
+              <!-- p=5 is SNAP_POSITION_W (left edge); length-adjust=false keeps it full-height -->
+              <property name="position" type="string" value="p=5;x=0;y=0"/>
               <property name="length" type="uint" value="100"/>
+              <property name="length-adjust" type="bool" value="false"/>
               <property name="position-locked" type="bool" value="true"/>
               <property name="size" type="uint" value="56"/>
               <property name="mode" type="uint" value="1"/>

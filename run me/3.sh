@@ -20,6 +20,29 @@ if command -v apt-get >/dev/null 2>&1; then
     feh \
     gedit \
     thunar \
+    papirus-icon-theme \
+    git \
+    curl \
+    wget \
+    hwinfo \
+    lshw \
+    hdparm \
+    sysstat \
+    bzip2 \
+    cron \
+    at \
+    vim \
+    ed \
+    gawk \
+    bc \
+    ncal \
+    dnsutils \
+    net-tools \
+    iputils-ping \
+    p7zip-full \
+    zip \
+    unzip \
+    build-essential \
     xfce4-terminal 2>/dev/null || true
 fi
 
@@ -52,6 +75,7 @@ if command -v xfconf-query >/dev/null 2>&1; then
   # --- Panel 1: Top Bar ---
   xfconf-query -c xfce4-panel -p /panels/panel-1/position -s "p=6;x=0;y=0" --create -t string 2>/dev/null || true
   xfconf-query -c xfce4-panel -p /panels/panel-1/length -s 100 --create -t uint 2>/dev/null || true
+  xfconf-query -c xfce4-panel -p /panels/panel-1/length-adjust -s false --create -t bool 2>/dev/null || true
   xfconf-query -c xfce4-panel -p /panels/panel-1/position-locked -s true --create -t bool 2>/dev/null || true
   xfconf-query -c xfce4-panel -p /panels/panel-1/size -s 28 --create -t uint 2>/dev/null || true
   xfconf-query -c xfce4-panel -p /panels/panel-1/plugin-ids -a \
@@ -80,10 +104,11 @@ if command -v xfconf-query >/dev/null 2>&1; then
 
   # --- Panel 2: Full-Height Left Dock ---
   xfconf-query -c xfce4-panel -p /panels/panel-2/mode -s 1 --create -t uint 2>/dev/null || true
-  xfconf-query -c xfce4-panel -p /panels/panel-2/position -s "p=4;x=0;y=28" --create -t string 2>/dev/null || true
+  xfconf-query -c xfce4-panel -p /panels/panel-2/position -s "p=5;x=0;y=0" --create -t string 2>/dev/null || true
   xfconf-query -c xfce4-panel -p /panels/panel-2/position-locked -s true --create -t bool 2>/dev/null || true
   xfconf-query -c xfce4-panel -p /panels/panel-2/size -s 56 --create -t uint 2>/dev/null || true
-  xfconf-query -c xfce4-panel -p /panels/panel-2/length -s 100 --create -t uint 2>/dev/null || true
+  xfconf-query -c xfce4-panel -p /panels/panel-2/length -s 100 --create -t uint 2>/dev/null || true
+  xfconf-query -c xfce4-panel -p /panels/panel-2/length-adjust -s false --create -t bool 2>/dev/null || true
   xfconf-query -c xfce4-panel -p /panels/panel-2/plugin-ids -a \
     -t int -s 6 -t int -s 7 -t int -s 8 -t int -s 9 -t int -s 10 -t int -s 11 -t int -s 12 --create 2>/dev/null || true
 
