@@ -1,0 +1,10 @@
+[INFO] (2026-05-10 09:00:01) Server started on port 8080
+[DEBUG] (2026-05-10 09:01:12) Loading config file /etc/app.conf
+[WARNING] (2026-05-10 09:05:44) High memory usage detected: 82%
+[ERROR] (2026-05-10 09:10:15) Database connection timeout from 192.168.1.10
+[INFO] (2026-05-10 09:12:00) User rahul logged in
+[ERROR] (2026-05-10 09:15:33) Failed login attempt from 10.0.0.5
+[DEBUG] (2026-05-10 09:18:20) Cache cleared successfully
+[WARNING] (2026-05-10 09:22:10) Disk space below 15%
+[ERROR] (2026-05-10 09:25:49) Payment gateway timeout from 192.168.1.10
+[INFO] (2026-05-10 09:30:00) Health check passed

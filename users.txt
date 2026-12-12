@@ -1,0 +1,3 @@
+root:x:0:0:root:/root:/bin/bash
+Rahul:x:1001:1001:Rahul:/home/rahul:/bin/bash
+Sneha:x:1002:1002:Sneha:/home/sneha:/bin/sh
